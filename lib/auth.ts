@@ -23,13 +23,12 @@ export const {
         session: {
             strategy: "jwt",
         },
-providers: [
-    GithubProvider({
-        clientId: process.env.AUTH_GITHUB_ID!,
-        clientSecret: process.env.AUTH_GITHUB_SECRET!,
-        issuer: "https://github.com/login/oauth",
-    }),
-    CredentialsProvider({
+        providers: [
+            GithubProvider({
+                clientId: process.env.AUTH_GITHUB_ID!,
+                clientSecret: process.env.AUTH_GITHUB_SECRET!,
+            }),
+            CredentialsProvider({
                 name: "credentials",
                 credentials: {
                     username: { label: "用户名", type: "text", placeholder: "请输入用户名" },
